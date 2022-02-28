@@ -22,3 +22,7 @@ Loading state uitgewerkt
 Eerste versie van de website uitgewerkt (einde week 2)
 
 <img width="1031" alt="Schermafbeelding 2022-02-18 om 13 14 35" src="https://user-images.githubusercontent.com/70572501/154681153-939c11e3-7672-439d-a3da-e797131056c2.png">
+
+### Week 3
+
+Ik ben begonnen met een search functie te maken. Dit heb ik gefixed door de url aan te passen en het ingevulde gedeelte van de input er neer te zetten.  De rest van de dag ben ik bezig geweest met refactoren. Dit hield voornamelijk in dat ik namen van functions veranderd heb, de code structuur wat veranderd heb en een begin gemaakt aan het omzetten van de API en Render HTML function naar meerdere functions zodat het in modules gebruikt kan worden.
