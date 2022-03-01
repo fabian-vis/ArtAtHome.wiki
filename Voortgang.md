@@ -26,3 +26,5 @@ Eerste versie van de website uitgewerkt (einde week 2)
 ### Week 3
 
 Ik ben begonnen met een search functie te maken. Dit heb ik gefixed door de url aan te passen en het ingevulde gedeelte van de input er neer te zetten.  De rest van de dag ben ik bezig geweest met refactoren. Dit hield voornamelijk in dat ik namen van functions veranderd heb, de code structuur wat veranderd heb en een begin gemaakt aan het omzetten van de API en Render HTML function naar meerdere functions zodat het in modules gebruikt kan worden.
+
+Ik ben begonnen met het maken van modules. Dit was aan het beginnen een enorm gedoe omdat ik weer naar mijn hele structuur moest kijken. Na veel trail and error is het me uiteindelijk wel gelukt. Ik zie het nut wel in van de modules aangezien mijn javascript een stuk overzichtelijker is geworden.
