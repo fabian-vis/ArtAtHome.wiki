@@ -99,4 +99,6 @@ routie({
 });
 ```
 
-Hier zeg ik eigenlijk dat als de hash niks bevat dan gaat hij dan verbinding maakt met de API. De volgende stap zou dan nu zijn dat ik per schilderij een id kan meegeven die dan in de hash te vinden is. Ik ga proberen dit te fixen maar ik weet niet of dit gaat lukken binnen de tijd.
+Hier zeg ik eigenlijk dat als de hash niks bevat dan gaat hij dan verbinding maakt met de API. 
+
+De volgende stap zou dan nu zijn dat ik per schilderij een id kan meegeven die dan in de hash te vinden is. Ik ga proberen dit te fixen maar ik weet niet of dit gaat lukken binnen de tijd.
