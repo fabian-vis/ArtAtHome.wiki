@@ -102,3 +102,9 @@ routie({
 Hier zeg ik eigenlijk dat als de hash niks bevat dan gaat hij dan verbinding maakt met de API. 
 
 De volgende stap zou dan nu zijn dat ik per schilderij een id kan meegeven die dan in de hash te vinden is. Ik ga proberen dit te fixen maar ik weet niet of dit gaat lukken binnen de tijd.
+
+### Reflectie leerproces
+
+Voordat ik aan dit vak begon had ik nog nooit gewerkt met een API. Ik vind het heel gaaf hoe ik in 4 weken tijd heb kunnen leren hoe ik verbinding maak met een API, kan filteren wat ik uit de API wil halen en het kan renderen op mijn pagina. Voor mijn gevoel ben ik nog een beginnende javascript developer waardoor ik misschien wat minder snel werk als andere mensen. Daarom vond ik het fijn dat ik zo nu en dan wat kon vragen aan mede studenten of aan de leraar. Ik heb enorm veel geleerd op javascript gebied en kan deze kennis heel goed mee nemen naar andere vakken. 
+
+
