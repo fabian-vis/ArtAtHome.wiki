@@ -25,6 +25,78 @@ Eerste versie van de website uitgewerkt (einde week 2)
 
 ### Week 3
 
-Ik ben begonnen met een search functie te maken. Dit heb ik gefixed door de url aan te passen en het ingevulde gedeelte van de input er neer te zetten.  De rest van de dag ben ik bezig geweest met refactoren. Dit hield voornamelijk in dat ik namen van functions veranderd heb, de code structuur wat veranderd heb en een begin gemaakt aan het omzetten van de API en Render HTML function naar meerdere functions zodat het in modules gebruikt kan worden.
+Ik ben begonnen met een search functie te maken. Dit heb ik gefixed door de url aan te passen en het ingevulde gedeelte van de input er neer te zetten. 
+```javascript
+export function search(searchBar) {
+    let searchTerm = searchBar.value;
+    let url =
+        "https://www.rijksmuseum.nl/api/nl/collection?key=2mU4mudb&q=" + searchTerm + "&ps=5";
+    console.log(url);
+    getData(url);
+}
+```
 
-Ik ben begonnen met het maken van modules. Dit was aan het beginnen een enorm gedoe omdat ik weer naar mijn hele structuur moest kijken. Na veel trail and error is het me uiteindelijk wel gelukt. Ik zie het nut wel in van de modules aangezien mijn javascript een stuk overzichtelijker is geworden.
+De rest van de dag ben ik bezig geweest met refactoren. Dit hield voornamelijk in dat ik namen van functions veranderd heb, de code structuur wat veranderd heb en een begin gemaakt aan het omzetten van de API en Render HTML function naar meerdere functions zodat het in modules gebruikt kan worden.
+
+Ik ben begonnen met het maken van modules. Dit was aan het beginnen een enorm gedoe omdat ik weer naar mijn hele structuur moest kijken. Na veel trail and error is het me uiteindelijk wel gelukt. Ik heb mijn GetAndRenderData function opgesplitst in twee aparte functies. In de GetData Functie haal ik de API data op en in de RenderData functie Render ik de data die ik laat zien op mijn pagina. Ik zie het nut wel in van de modules aangezien mijn javascript een stuk overzichtelijker is geworden. 
+
+```javascript
+export function getData(url) {
+    const data = fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            testSection.innerHTML = ""
+            searchError(data)
+            renderData(data)
+        })
+        /* ------------------------------------------------Gebruiker word op de hoogte gesteld van een error */
+        .catch(err => {
+            flyIn()
+            testSection.insertAdjacentHTML('afterbegin',
+                `
+            <article>
+                <p>Oeps, er is iets fout gegaan.</p> 
+                <h1>Herlaad de pagina om het opnieuw te proberen</h1>
+            </article>
+        `)
+        })
+}
+```
+```javascript
+function renderData(data) {
+    hideLoading()
+    flyIn()
+    header()
+    console.log(data)
+    data.artObjects.forEach(kunst => {
+        testSection.insertAdjacentHTML('afterbegin',
+            `
+            <article>
+                <p>${kunst.title}</p> 
+                <p>${kunst.principalOrFirstMaker}</p>
+                <img src="${kunst.webImage.url.slice(0, -3)+"=s1000"}">
+            </article>
+        `)
+    })
+}
+```
+
+Ook is mijn loading state om een of andere reden verdwenen. Ik ga nu proberen een nieuwe loading state te maken zodat de gebruiker alsnog op de hoogte is.
+
+### Week 4
+
+Ik ben begonnen met het uitzoeken hoe het precies werkt met routing. Ik ben aan de slag gegaan met route. Ik heb een nieuw js bestandje aangemaakt genaamd routie.js Daarin heb ik de code gekopieerd die op de routie site stond. vervolgens heb ik in mijn script.js mapje het volgende neergezet:
+
+```javascript
+routie({
+    '': () => {
+         console.log('werkt neef')
+        /* ------------------------------------------------loading state aanzetten */
+        showLoading()
+        /* ------------------------------------------------API data fetchen */
+        getData(url)
+    }
+});
+```
+
+Hier zeg ik eigenlijk dat als de hash niks bevat dan gaat hij dan verbinding maakt met de API. De volgende stap zou dan nu zijn dat ik per schilderij een id kan meegeven die dan in de hash te vinden is. Ik ga proberen dit te fixen maar ik weet niet of dit gaat lukken binnen de tijd.
