@@ -118,7 +118,34 @@ Ik probeer in eerste instantie de id van elke individueel schilderij in de url t
 </article>
 ```
 
-De volgende stap is dus die id mee nemen naar de netdata zodat ik wat kan doen met die id.
+De volgende stap is dus die id mee nemen naar de getData zodat ik wat kan doen met die id. 
+```css
+const renderData = (data, id) => {
+    if (!id) {
+        hideLoading()
+        flyIn()
+        header()
+        data.artObjects.forEach(kunst => {
+            htmlSection.insertAdjacentHTML('afterbegin',
+                `
+                    <article>
+                    <a href="#kunst/${kunst.id}">
+                            <p>${kunst.title}</p> 
+                            <p>${kunst.principalOrFirstMaker}</p>
+                            <img src="${kunst.webImage.url.slice(0, -3)+"=s1000"}">
+                    </a>
+                    </article>
+            `)
+            console.log(kunst.id)
+        })
+    } else {
+        details(data, id)
+    }
+}
+```
+Hier zeg ik als er geen id staat dat hij gewoon normaal de pagina moet laden en als er wel een id staat moet hij wat anders gaan doen.
+
+Het punt alleen is dat ik er niet achter kom waarom er geen id wordt meegegeven als er wel een id staat in de url hash. Ik heb een aantal dingen geprobeerd maar ik kom er niet echt uit. Ook qua tijd ga ik het niet redden maar het is wel een leuke issue voor later dus ik houdt hem tussen mijn issue's op GitHub.
 
 ### Reflectie leerproces
 
